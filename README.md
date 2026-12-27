@@ -1,6 +1,6 @@
 # GMAT sprint
 
-A small study website for a two-week GMAT plan: a daily planner, topic notes with worked examples, 123 practice questions, an error log, a mock score tracker, an exam-day timeline and an ISB application guide. It also lists free GMAT resources by day, GMAT Club question sets by topic, and ten colleges to apply to besides ISB, with fees, scholarships and deadlines.
+A small study website for a two-week GMAT plan: a daily planner, topic notes with worked examples, 123 practice questions, an error log, a mock score tracker, an exam-day timeline and an ISB application guide. It also lists free GMAT resources by day, GMAT Club question sets by topic, and twenty colleges to apply to besides ISB, with job figures, work visa rules, fees, scholarships and deadlines.
 
 **Live site:** https://samuel13-cell.github.io/gmat-sprint/
 
@@ -16,7 +16,7 @@ It is plain HTML, CSS and JavaScript. There is nothing to install or build. Prog
 | `js/notes.js`, `extra.js` | Topic notes, worked examples, formula sheet |
 | `js/guides.js` | Section guides, exam day, ISB, links, glossary |
 | `js/club.js`, `free.js` | GMAT Club sets, free tests and video lessons |
-| `js/colleges.js` | Ten colleges: fees, scholarships, deadlines |
+| `js/colleges.js` | Twenty colleges: jobs, visas, fees, scholarships, deadlines |
 | `js/questions.js` | Practice questions with answers and solutions |
 | `js/ui.js`, `store.js`, `drill.js`, `pages.js`, `app.js` | Icons and helpers, saved progress, practice sessions, pages, navigation |
 | `tools/verify.js` | Recomputes the answers. Run `node tools/verify.js` |
