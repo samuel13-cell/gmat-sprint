@@ -1,11 +1,11 @@
 // Day plan. Dates are worked out in app.js from START and the chosen exam date.
 // Task: [id, minutes, text, kind, topics[], must]
 // kind: learn | drill | official | mock | review | isb | admin
-const START = '2026-12-28';
+const START = '2026-12-29';
 
 const DAYS = [
   { t: 'Book it, then find your baseline', goal: 'Leave today with a booked seat and three section scores.', k: [
-    ['d1a', 30, 'Book a <b>test-centre</b> GMAT for 12, 13 or 14 Jan on mba.com. Not the online exam: ISB does not accept it. In India the test centre accepts only a physical passport. Check that it is valid, and that your full name and date of birth match your mba.com profile letter for letter.', 'admin', [], 1],
+    ['d1a', 30, 'Book a <b>test-centre</b> GMAT for 13 Jan on mba.com. Not the online exam: ISB does not accept it. In India the test centre accepts only a physical passport. Check that it is valid, and that your full name and date of birth match your mba.com profile letter for letter.', 'admin', [], 1],
     ['d1b', 20, 'Message your recommender today. ISB needs one recommendation, submitted online by 17 Jan.', 'isb', [], 1],
     ['d1c', 40, 'Get the free <a href="https://www.mba.com/exam-prep/gmat-official-starter-kit" target="_blank" rel="noopener">Official Starter Kit</a> on a computer. Read the Data Sufficiency note so the format is not a surprise.', 'learn', ['ds']],
     ['d1d', 150, 'Official Practice Exam 1, full length, phone in another room. Guess rather than leave blanks.', 'mock', [], 1],
@@ -37,22 +37,23 @@ const DAYS = [
     ['d4e', 70, '15 Quant questions and 2 RC passages, untimed. <a href="#free">Where to find them</a>.', 'official', ['exp', 'quad', 'rc']],
     ['d4f', 30, 'Redo anything due in the error log.', 'review', []],
   ]},
-  { t: 'Number properties, inference, two-part', goal: 'Last of the big Quant topics.', k: [
+  { t: 'First timed section, number properties, inference', goal: 'Take the timed set first, while it is free.', k: [
+    ['d6c', 45, 'Timed Quant: 21 questions in 45 minutes, with the pacing checkpoints. Do this first today. GMAT Club\'s paid tests should be free until 1:30 pm. <a href="#free">Details</a>.', 'official', [], 1],
+    ['d6d', 45, 'Review that set straight away, before 1:30 pm. Log every miss and every question over 3 minutes.', 'review', [], 1],
     ['d5a', 70, 'Learn and drill: factors, multiples, primes, odd and even.', 'learn', ['num'], 1],
     ['d5b', 60, 'Learn and drill: CR inference and paradox.', 'learn', ['infer'], 1],
-    ['d5c', 60, 'Learn and drill: two-part analysis.', 'learn', ['tpa'], 1],
     ['d5d', 30, 'Learn and drill: remainders and units digits.', 'learn', ['rem']],
-    ['d5e', 80, '12 Quant, 8 CR and 6 Data Insights questions. <a href="#free">Where to find them</a>.', 'official', ['num', 'infer', 'tpa']],
+    ['d5e', 65, '12 Quant and 8 CR questions. <a href="#free">Where to find them</a>.', 'official', ['num', 'infer']],
     ['d5f', 30, 'Redo anything due in the error log.', 'review', []],
-    ['d5g', 30, 'ISB: ten bullet points for the Leadership essay. No sentences yet.', 'isb', []],
   ]},
-  { t: 'Inequalities, statistics, first timed section', goal: 'Feel the clock before the next mock.', k: [
+  { t: 'Inequalities, statistics, two-part', goal: 'Finish the big topics before mock 2.', k: [
     ['d6a', 60, 'Learn and drill: inequalities and absolute value.', 'learn', ['ineq'], 1],
     ['d6b', 60, 'Learn and drill: mean, median, range, standard deviation.', 'learn', ['stat'], 1],
-    ['d6c', 45, 'Timed Quant: 21 questions in 45 minutes, with the pacing checkpoints. Do this first today. GMAT Club\'s paid tests should be free until 1:30 pm. <a href="#free">Details</a>.', 'official', [], 1],
-    ['d6d', 45, 'Review that set straight away, before 1:30 pm. Log every miss and every question over 3 minutes.', 'review', []],
+    ['d5c', 60, 'Learn and drill: two-part analysis.', 'learn', ['tpa'], 1],
     ['d6e', 50, 'Learn and drill: multi-source reasoning.', 'learn', ['msr']],
     ['d6f', 60, 'RC passage 3 in the drill, then 2 more passages, timed at 8 minutes each. <a href="#free">Where to find them</a>.', 'drill', ['rc']],
+    ['d6g', 20, '6 Data Insights questions. <a href="#free">Where to find them</a>.', 'official', ['tpa', 'msr']],
+    ['d5g', 30, 'ISB: ten bullet points for the Leadership essay. No sentences yet.', 'isb', []],
   ]},
   { t: 'Mock 2 and a proper review', goal: 'The review matters more than the score.', k: [
     ['d7a', 150, 'Official Practice Exam 2, at the hour of your real slot. Try a different section order from mock 1.', 'mock', [], 1],

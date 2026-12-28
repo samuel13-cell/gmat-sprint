@@ -55,7 +55,7 @@ const CLUB_FREE = [
   ['Math Book, PDF', CLUB_AT + 'gmat-math-book-in-downloadable-pdf-format-130609.html', 'Updated for the current exam. Look up one topic at a time. Do not read it through. Needs a free account.'],
   ['Two CR questions a day', CLUB_AT + 'critical-reasoning-butler-2-questions-every-day-280913.html', 'Ready-made pairs for weekdays. Good for a spare 10 minutes.']];
 const CLUB_FIT = [
-  ['Repair days', 'On 4, 5 and 8 January you repair weak topics. The free official questions are gone by then, so use the sets below.'],
+  ['Repair days', 'On 5, 6 and 9 January you repair weak topics. The free official questions are gone by then, so use the sets below.'],
   ['Mock 3', 'Not buying the official exams? Take the free GMAT Club test. Its score is an estimate, so read it as a range.'],
   ['Mock 4', 'Reset official Practice Exam 1 or 2 and take it again. A second try is mostly new questions, but a repeat or two can push the score up. Resetting deletes your old answers, so log those misses first.'],
   ['After an official exam', 'It shows the right answers but no explanations. Redo each miss, then search its first line here to find a worked solution.'],

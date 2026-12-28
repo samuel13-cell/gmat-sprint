@@ -1,9 +1,9 @@
 // Colleges besides ISB. Taken from each college's own pages on 27 and 28 December 2026 unless the text says otherwise.
 // Rupee figures use the 24 December 2026 rates: 1 euro = Rs 99.35, 1 pound = Rs 118.90.
 const COL_STEPS = [
-  '<b>Today, one email to IIM Indore.</b> Ask if the score shown on screen at the test centre is enough for the form due on 11 January. If yes, an exam on 11 January keeps it open. If no, leave Indore out and keep your exam date.',
+  '<b>Today, one email to IIM Indore.</b> Ask if the score shown on screen at the test centre is enough for the form due on 11 January. If yes, an exam on 11 January keeps it open, but costs you the last two study days. If no, leave Indore out and keep 13 January.',
   '<b>By 16 January, ISB.</b> It stays first. Its essays give you most of the text for the others.',
-  '<b>By 20 January, IIM Lucknow, then IIM Shillong.</b> Lucknow wants the score report with the form. Reports usually take 3 to 5 days, so an exam on 12 January is safer than one on the 14th.',
+  '<b>By 20 January, IIM Lucknow, then IIM Shillong.</b> Lucknow wants the score report with the form. Reports usually take 3 to 5 days, so after an exam on 13 January it should arrive between the 16th and the 18th.',
   '<b>By 31 January, IIM Udaipur and MDI Gurgaon.</b> Udaipur opens on 12 January. MDI has two later dates as well, so it is your fallback if the April courses say no.',
   '<b>In February, two or three abroad, not ten.</b> emlyon and ESCP lead the order. To work in English only, pick Durham or Manchester. For Germany, register for the dMAT test by 1 March.'];
 const COL_ISB = [

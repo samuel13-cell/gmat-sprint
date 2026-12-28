@@ -1,7 +1,9 @@
 // Every page is a function that returns HTML. app.js decides which one to show.
 const exam = () => S.prefs.exam || '2027-01-13';
 const plan = () => {
-  const list = [...DAYS, ...BUFFER.slice(0, daysTo(START, exam()) - DAYS.length - 1), LIGHT, EXAM, AFTER];
+  // Spare days before the light day. One day short: drop the timed-sections day, the only one that repeats earlier work.
+  const spare = daysTo(START, exam()) - DAYS.length - 1;
+  const list = [...DAYS.filter(d => spare >= 0 || d.k[0][0] !== 'd13a'), ...BUFFER.slice(0, Math.max(0, spare)), LIGHT, EXAM, AFTER];
   return list.map((d, i) => ({ ...d, date: plus(START, i), i, mock: d.k.find(x => x[3] === 'mock' && d !== EXAM), exam: d === EXAM, after: d === AFTER }));
 };
 const nowIdx = pl => Math.max(0, Math.min(pl.length - 1, daysTo(START, today())));
@@ -47,7 +49,7 @@ today() {
   const bl = dayBlocks(d).map(([l, t, k]) => `<section class="block"><h2>${l}<span>${t}</span></h2>${k.map(taskRow).join('')}</section>`), cut = bl.length === 3 ? 1 : Math.ceil(bl.length / 2);
   return `<div class="head pad"><div class="in two hero"><div>
     <h1 tabindex="-1">${d.after ? 'Submit to ISB' : d.exam ? 'Exam day' : 'Day ' + (i + 1) + ': ' + d.t}</h1>
-    <p class="lead">${left > 1 ? left + ' days to the exam. ' : left === 1 ? 'The exam is tomorrow. ' : ''}${d.goal}</p>
+    <p class="lead">${today() < START ? 'Starts ' + nice(START) + '. ' : ''}${left > 1 ? left + ' days to the exam. ' : left === 1 ? 'The exam is tomorrow. ' : ''}${d.goal}</p>
     <div class="next card"><strong>${nx ? 'Do this next' + (nx[1] ? ', ' + mins(nx[1]) : '') : 'All done'}</strong><p>${nx ? nx[2] : 'Today is complete. Stop here and rest.'}</p>
     ${nx ? '<div class="row"><button class="go" data-act="sprint" data-m="25">Start 25 minutes</button><button data-act="sprint" data-m="50">50 minutes</button><button data-act="tick" data-id="' + nx[0] + '">Done</button></div>' : ''}</div>
   </div><div class="card calbox"><div class="cal">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<i>${x}</i>`).join('')}${cells}</div><div class="row" style="margin-top:16px">${examSelect()}</div></div></div></div>` +

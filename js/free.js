@@ -7,12 +7,12 @@ const FREE_STEPS = [
 // [when, section, name, link, note]
 const FREE_DAYS = [
   ['1 Jan, 1:30 pm, to 2 Jan, 1:30 pm', 'Quant, on the 2nd', 'GMAT Club tests', 'https://gmatclub.com/gmat-focus-tests/tests', 'GMAT Club lists New Year\'s Day as a free day for all its tests. You lose the questions when it ends, so review before 1:30 pm. Not open? Use the Experts\' Global Quant test instead.'],
-  ['4 Jan', 'Data Insights', 'Experts\' Global', 'https://www.expertsglobal.com/free-gmat-practice-test/', 'Sign up today, not earlier. The free trial lasts 7 days. It has one full test and one test for each section. No card needed.'],
-  ['5 Jan', 'Verbal', 'Experts\' Global', 'https://www.expertsglobal.com/free-gmat-practice-test/', 'The Verbal section test from the same trial.'],
-  ['6 Jan', 'Your weakest, first set', 'e-GMAT SIGma-X', 'https://app.e-gmat.com/mocks/sigma-x/', 'Sign up today. You get 15 days, one full test and four section tests. It is built for scorers above 735, so it can feel harder than the exam. No card needed.'],
-  ['6 Jan', 'Your weakest, second set', 'Magoosh', 'https://gmat.magoosh.com/practice_tests/free', 'Choose the section test for your weakest section.'],
-  ['8 Jan', 'Quant or Verbal', 'Any test you have left', '', 'Look in e-GMAT first.'],
-  ['9 Jan', 'All three sections', 'Experts\' Global full test', 'https://www.expertsglobal.com/free-gmat-practice-test/', 'Last use before the trial ends.']];
+  ['5 Jan', 'Data Insights', 'Experts\' Global', 'https://www.expertsglobal.com/free-gmat-practice-test/', 'Sign up today, not earlier. The free trial lasts 7 days. It has one full test and one test for each section. No card needed.'],
+  ['6 Jan', 'Verbal', 'Experts\' Global', 'https://www.expertsglobal.com/free-gmat-practice-test/', 'The Verbal section test from the same trial.'],
+  ['7 Jan', 'Your weakest, first set', 'e-GMAT SIGma-X', 'https://app.e-gmat.com/mocks/sigma-x/', 'Sign up today. You get 15 days, one full test and four section tests. It is built for scorers above 735, so it can feel harder than the exam. No card needed.'],
+  ['7 Jan', 'Your weakest, second set', 'Magoosh', 'https://gmat.magoosh.com/practice_tests/free', 'Choose the section test for your weakest section.'],
+  ['9 Jan', 'Quant or Verbal', 'Any test you have left', '', 'Look in e-GMAT first.'],
+  ['10 Jan', 'All three sections', 'Experts\' Global full test', 'https://www.expertsglobal.com/free-gmat-practice-test/', 'Last use before the trial ends.']];
 const OFFICIAL = ['Official GMAT practice', 'Made by the people who write the exam. Use it to judge your score.', [
   ['Official Starter Kit', 'https://www.mba.com/exam-prep/gmat-official-starter-kit', 'Free. Practice Exams 1 and 2, plus 70+ real questions. Use a computer.'],
   ['Official sample questions', 'https://www.mba.com/exams/gmat-exam/about/sample-questions', 'Free, with an answer key.'],
