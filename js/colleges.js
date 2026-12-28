@@ -3,8 +3,8 @@
 const COL_STEPS = [
   '<b>Today, one email to IIM Indore.</b> Ask if the score shown on screen at the test centre is enough for the form due on 11 January. If yes, an exam on 11 January keeps it open. If no, leave Indore out and keep your exam date.',
   '<b>By 16 January, ISB.</b> It stays first. Its essays give you most of the text for the others.',
-  '<b>By 20 January, IIM Lucknow.</b> It wants the score report with the form. Reports usually take 3 to 5 days, so an exam on 12 January is safer than one on the 14th.',
-  '<b>By 31 January, MDI Gurgaon.</b> It has two later dates as well, so it is your fallback if the April courses say no.',
+  '<b>By 20 January, IIM Lucknow, then IIM Shillong.</b> Lucknow wants the score report with the form. Reports usually take 3 to 5 days, so an exam on 12 January is safer than one on the 14th.',
+  '<b>By 31 January, IIM Udaipur and MDI Gurgaon.</b> Udaipur opens on 12 January. MDI has two later dates as well, so it is your fallback if the April courses say no.',
   '<b>In February, two or three abroad, not ten.</b> emlyon and ESCP lead the order. To work in English only, pick Durham or Manchester. For Germany, register for the dMAT test by 1 March.'];
 const COL_ISB = [
   ['Full fee', '₹40.47 lakh with tax and a shared room. Add about ₹2.25 lakh for meals, a laptop and other costs.'],
@@ -27,6 +27,11 @@ const COL_VISA = [
 // s: short name. lo and hi: lowest and full cost in lakh rupees. t: note in the chart. k: line under the name.
 const COL_ISB_BAR = { n: 'ISB, to compare', lo: 40.5, hi: 40.5, t: '98% had a job' };
 const COLLEGES = { in: [
+  { n: 'IIM Udaipur, one-year MBA', s: 'IIM Udaipur', lo: 24.1, hi: 24.1, t: '97% had a job', k: '97% had a job. ₹24 lakh. Apply by 31 January', w: 'From 7 April 2027 to spring 2028. Two courses: Global Supply Chain, or Digital Enterprise.', u: 'https://gscm.iimu.ac.in/',
+    jobs: '<b>56 of 58 were placed</b> in the audited Digital course report. Median package: up to ₹20.8 lakh there, up to ₹23.1 lakh in Supply Chain. The cost is about 13 to 14 months of pay.',
+    cost: '₹24.11 lakh with a room. Food is extra.', off: 'None. The college says so itself.',
+    by: '<b>31 January 2027.</b> The window opens on 12 January.', need: '3 years of work by 28 February 2027, GMAT at a test centre, ₹2,000 to apply.',
+    good: 'You can apply while your score is pending. Business owners can apply with GST, tax and registration papers.', watch: 'A young class. In the Digital course, 84% have 5 years of work or less.' },
   { n: 'IIM Lucknow, IPMX', s: 'IIM Lucknow', lo: 26, hi: 26, t: '93% had a job', k: '93% had a job. ₹26 lakh. Apply by 20 January', w: 'Noida campus. One year, from April 2027 to spring 2028.', u: 'https://www.iiml.ac.in/programme/mba-executives/ipmx',
     jobs: '<b>100 of the 108 who wanted a job had one</b> by 15 April 2026. Median pay was ₹27 lakh, so the cost is about 12 months of pay.',
     cost: '₹26 lakh with a single room, food and books. Flights and food on the overseas part are extra.', off: 'No scholarship listed. The lower fee is the saving.',
@@ -36,7 +41,12 @@ const COLLEGES = { in: [
     jobs: '<b>81% were placed</b> when the report came out. For the other 19% it says the information is awaited. Median pay was ₹20 lakh, so the cost is about 11 months of pay.',
     cost: 'About ₹18.5 lakh with a shared room and meals. This figure comes from admissions sites, so confirm it with MDI.', off: '₹1 lakh each for the first 12 to join, from the same sites.',
     by: '<b>31 January</b>, 15 April or 15 June 2027. MDI says each round has the same chance.', need: '4 years of work by 31 March 2027, 50% in class 10, class 12 and your degree, ₹3,000 to apply.',
-    good: 'The lowest cost on this page. It is still open if the April courses say no.', watch: 'You start work about nine months later than from the April courses.' }],
+    good: 'The lowest cost on this page. It is still open if the April courses say no.', watch: 'You start work about nine months later than from the April courses.' },
+  { n: 'IIM Shillong, PGPEx', s: 'IIM Shillong', lo: 22.8, hi: 22.8, t: 'share not published', k: 'Job share not published. ₹23 lakh. Apply by 20 January', w: 'One year, from 12 April 2027 to spring 2028.', u: 'https://www.iimshillong.ac.in/pgp-ex/admission-process/',
+    jobs: 'Median pay for the Class of 2026 was <b>₹25.5 lakh</b>, up from ₹25 lakh, so the cost is about 11 months of pay. The college does not say how many of the 55 students were placed, so <b>ask for it at the interview.</b>',
+    cost: '₹22.77 lakh for the last batch, food included. The month abroad adds about ₹5 to 7 lakh.', off: 'No scholarship listed.',
+    by: '<b>20 January 2027.</b> Interviews on 6 and 7 February, results on 12 February.', need: '5 years of work by 31 March 2027, GMAT of 500 or more at a test centre, ₹3,000 to apply.',
+    good: 'You hear back in three weeks.', watch: 'The new fee is not out yet. The brochure says 24 January, so trust the earlier date.' }],
 in2: [
   { n: 'IIM Indore, EPGP', s: 'IIM Indore', lo: 26.8, hi: 26.8, t: 'share not published', k: 'Job share not published. ₹27 lakh. Apply by 11 January', w: 'One year, from 15 April 2027 to spring 2028. One of the five terms is for study abroad. The last class went to Milan.', u: 'https://iimidr.ac.in/programmes/academic-programmes/executive-post-graduate-programme-in-management-epgp/admissions/',
     jobs: '65 students took part in campus hiring in 2026, and <b>56 roles were offered there.</b> One more student was placed elsewhere and one went back to their old employer. Average pay was ₹27 lakh, so the cost is about 12 months of pay.',
@@ -103,4 +113,4 @@ const COL_DROP = [
   ['Vlerick', 'https://www.vlerick.com/en/programmes/mba-programmes/full-time-mba-programme/', '85% after six months. It gives no three-month figure, and the Financial Times does not rank it.'],
   ['WHU and UCD Smurfit', 'https://iima.ac.in/sites/default/files/2026-02/FT%20Global%20MBA%20Ranking%202026.pdf', '67% and 46% had a job within three months.']];
 const COL_FT = 'https://iima.ac.in/sites/default/files/2026-02/FT%20Global%20MBA%20Ranking%202026.pdf';
-const COL_SHUT = 'IIM Ahmedabad PGPX, IIM Bangalore EPGP and IIM Calcutta MBAEx have closed for 2027. So have IIM Mumbai PGPEx, IIM Kozhikode PGP-BL and SPJIMR PGPM. XLRI needs a GMAT taken by 31 December. IIT Delhi takes the CAT, not the GMAT. A GMAT score lasts five years, so you can try most of them next year without a new exam.';
+const COL_SHUT = 'IIM Ahmedabad PGPX, IIM Bangalore EPGP and IIM Calcutta MBAEx have closed for 2027. So have IIM Mumbai PGPEx, IIM Kozhikode PGP-BL and SPJIMR PGPM. XLRI needs a GMAT taken by 31 December. IIT Delhi takes the CAT, not the GMAT. A GMAT score lasts five years, so you can try most of them next year without a new exam.</p><p><b>New, and not on the list yet:</b> <a href="https://iimranchi.ac.in/1-year/" target="_blank" rel="noopener">IIM Ranchi</a> starts a one-year MBA in Hyderabad in April 2027 for ₹19.2 lakh. Round 1 closes on 15 January. It is the first class, so there is no job record to judge.';
