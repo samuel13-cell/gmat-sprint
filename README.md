@@ -25,6 +25,6 @@ It is plain HTML, CSS and JavaScript. There is nothing to install or build. Prog
 
 The practice questions were written for this plan and are not official GMAT questions. This is a personal study site with no link to GMAC, mba.com, ISB or any college named in it.
 
-Facts were checked on 27 December 2026. The sources are on the "Links and glossary" and "Colleges" pages. One fee, MDI Gurgaon's, comes from admissions sites because the college's page would not show it.
+Facts were checked on 27 and 28 December 2026. The sources are on the "Links and glossary" and "Colleges" pages. One fee, MDI Gurgaon's, comes from admissions sites because the college's page would not show it.
 
 The font is Lexend, used under the SIL Open Font License in `fonts/OFL.txt`.

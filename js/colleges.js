@@ -1,10 +1,10 @@
 // Colleges besides ISB. Taken from each college's own pages on 27 and 28 December 2026 unless the text says otherwise.
 // Rupee figures use the 24 December 2026 rates: 1 euro = Rs 99.35, 1 pound = Rs 118.90.
 const COL_STEPS = [
-  '<b>Until the exam, nothing, with one possible exception.</b> The form for Goa Institute of Management closes on 4 January. Fill it in only if you want that college as a backup.',
+  '<b>Today, one email to IIM Indore.</b> Ask if the score shown on screen at the test centre is enough for the form due on 11 January. If yes, an exam on 11 January keeps it open. If no, leave Indore out and keep your exam date.',
   '<b>By 16 January, ISB.</b> It stays first. Its essays give you most of the text for the others.',
-  '<b>By 20 January, IIM Lucknow and IIM Shillong.</b> Lucknow wants the score report with the form. Reports usually take 3 to 5 days, so an exam on 12 January is safer than one on the 14th.',
-  '<b>By 31 January, the rest of India:</b> Masters\' Union by the 17th, BITSoM by the 24th, MICA by the 30th, then IIM Udaipur, MDI Gurgaon and FORE by the 31st.',
+  '<b>By 20 January, IIM Lucknow.</b> It wants the score report with the form. Reports usually take 3 to 5 days, so an exam on 12 January is safer than one on the 14th.',
+  '<b>By 31 January, MDI Gurgaon.</b> It has two later dates as well, so it is your fallback if the April courses say no.',
   '<b>In February, two or three abroad, not ten.</b> emlyon and ESCP lead the order. To work in English only, pick Durham or Manchester. For Germany, register for the dMAT test by 1 March.'];
 const COL_ISB = [
   ['Full fee', '₹40.47 lakh with tax and a shared room. Add about ₹2.25 lakh for meals, a laptop and other costs.'],
@@ -27,11 +27,6 @@ const COL_VISA = [
 // s: short name. lo and hi: lowest and full cost in lakh rupees. t: note in the chart. k: line under the name.
 const COL_ISB_BAR = { n: 'ISB, to compare', lo: 40.5, hi: 40.5, t: '98% had a job' };
 const COLLEGES = { in: [
-  { n: 'IIM Udaipur, one-year MBA', s: 'IIM Udaipur', lo: 24.1, hi: 24.1, t: '97% had a job', k: '97% had a job. ₹24 lakh. Apply by 31 January', w: 'From 7 April 2027 to spring 2028. Two courses: Global Supply Chain, or Digital Enterprise.', u: 'https://gscm.iimu.ac.in/',
-    jobs: '<b>56 of 58 were placed</b> in the audited Digital course report. Median package: up to ₹20.8 lakh there, up to ₹23.1 lakh in Supply Chain. The cost is about 13 to 14 months of pay.',
-    cost: '₹24.11 lakh with a room. Food is extra.', off: 'None. The college says so itself.',
-    by: '<b>31 January 2027.</b> The window opens on 12 January.', need: '3 years of work by 28 February 2027, GMAT at a test centre, ₹2,000 to apply.',
-    good: 'You can apply while your score is pending. Business owners can apply with GST, tax and registration papers.', watch: 'A young class. In the Digital course, 84% have 5 years of work or less.' },
   { n: 'IIM Lucknow, IPMX', s: 'IIM Lucknow', lo: 26, hi: 26, t: '93% had a job', k: '93% had a job. ₹26 lakh. Apply by 20 January', w: 'Noida campus. One year, from April 2027 to spring 2028.', u: 'https://www.iiml.ac.in/programme/mba-executives/ipmx',
     jobs: '<b>100 of the 108 who wanted a job had one</b> by 15 April 2026. Median pay was ₹27 lakh, so the cost is about 12 months of pay.',
     cost: '₹26 lakh with a single room, food and books. Flights and food on the overseas part are extra.', off: 'No scholarship listed. The lower fee is the saving.',
@@ -41,43 +36,13 @@ const COLLEGES = { in: [
     jobs: '<b>81% were placed</b> when the report came out. For the other 19% it says the information is awaited. Median pay was ₹20 lakh, so the cost is about 11 months of pay.',
     cost: 'About ₹18.5 lakh with a shared room and meals. This figure comes from admissions sites, so confirm it with MDI.', off: '₹1 lakh each for the first 12 to join, from the same sites.',
     by: '<b>31 January</b>, 15 April or 15 June 2027. MDI says each round has the same chance.', need: '4 years of work by 31 March 2027, 50% in class 10, class 12 and your degree, ₹3,000 to apply.',
-    good: 'The lowest cost of the colleges open now. It is still open if the April courses say no.', watch: 'You start work about nine months later than from the April courses.' },
-  { n: 'IIM Shillong, PGPEx', s: 'IIM Shillong', lo: 22.8, hi: 22.8, t: 'share not published', k: 'Job share not published. ₹23 lakh. Apply by 20 January', w: 'One year, from 12 April 2027 to spring 2028.', u: 'https://www.iimshillong.ac.in/pgp-ex/admission-process/',
-    jobs: 'Median pay for the Class of 2025 was <b>₹25 lakh</b>, so the cost is about 11 months of pay. No share of students placed was found, so <b>ask for it at the interview.</b>',
-    cost: '₹22.77 lakh for the last batch, food included. The month abroad adds about ₹5 to 7 lakh.', off: 'No scholarship listed.',
-    by: '<b>20 January 2027.</b> Interviews on 6 and 7 February, results on 12 February.', need: '5 years of work by 31 March 2027, GMAT of 500 or more at a test centre, ₹3,000 to apply.',
-    good: 'You hear back in three weeks.', watch: 'The new fee is not out yet. The brochure says 24 January, so trust the earlier date.' },
-  { n: 'Great Lakes, PGPM', s: 'Great Lakes', lo: 19.2, hi: 24.2, t: 'share not published', k: 'Job share not published. ₹19 to 24 lakh. Date to come', w: 'Chennai. One year.', u: 'https://www.greatlakes.edu.in/chennai/pgpm/admissions',
-    jobs: 'Average pay in 2026 was about <b>₹18 lakh</b>, so the cost is about 13 to 16 months of pay. No share of students placed was found.',
-    cost: '₹20.07 lakh with vegetarian meals. A single room adds ₹4.08 lakh.', off: '<b>40 awards of ₹5 lakh each,</b> plus a merit award that covers all tuition. No extra form.',
-    by: 'The 2 January date is too early for you. Two more rounds are <b>still to be announced</b>. Check the page on 18 January.', need: '2 years of work, GMAT taken since January 2024, ₹2,200 to apply.',
-    good: 'The largest scholarship fund of these five.', watch: 'The college says 2 to 3 years of work fits best.' }],
+    good: 'The lowest cost on this page. It is still open if the April courses say no.', watch: 'You start work about nine months later than from the April courses.' }],
 in2: [
-  { n: 'MICA Ahmedabad, PGDM-C', s: 'MICA', lo: 29.5, hi: 29.5, t: '100% had a job', k: '100% had a job. ₹29.5 lakh. Apply by 30 January', w: 'Ahmedabad. Two years, from mid-2027 to spring 2029. A marketing and brand course. The general PGDM has the same fee and dates.', u: 'https://www.mica.ac.in/admissions/',
-    jobs: '<b>The college reports that all 197 students were placed</b> in 2026. Median pay was ₹19.57 lakh, so the cost is about 18 months of pay.',
-    cost: '₹29.5 lakh with a room and food. The college calls it indicative.', off: '25 to 30 awards a year, worth 25% to 100% of tuition, for family income up to ₹10 lakh a year.',
-    by: '<b>30 January 2027</b> for the form and your GMAT score.', need: 'A degree, a GMAT taken since 2025, and MICA\'s own test, the MICAT, on 12 February. ₹2,500 to apply.',
-    good: 'Strong for brand, marketing and consumer jobs.', watch: 'Two years without pay, and a young class: the average age is 23. The MICAT needs its own preparation after the GMAT.' },
-  { n: 'BITSoM Mumbai, MBA', s: 'BITSoM', lo: 29.7, hi: 29.7, t: '99% had a job', k: '99% had a job. ₹30 lakh. Apply by 24 January', w: 'Mumbai. Two years, from 21 May 2027 to spring 2029.', u: 'https://www.bitsom.edu.in/fees/',
-    jobs: '<b>141 of 143 were placed</b> in the audited 2026 report. Median pay was ₹21.5 lakh, so the cost is about 17 months of pay.',
-    cost: '₹29.7 lakh with a room, including a ₹20,000 deposit you get back.', off: 'Merit awards need no extra form. Need-based awards are for family income up to ₹18 lakh a year.',
-    by: '<b>24 January 2027</b> for Round 2. The GMAT score can follow by 31 March. Results on 15 April.', need: 'A degree and a GMAT score.',
-    good: 'Its job figures are audited, and the share is among the best here.', watch: 'Two years without pay, and a young class. Only 7% have more than 4 years of work.' },
-  { n: 'FORE School, PGDM', s: 'FORE School', lo: 26.9, hi: 26.9, t: '95% had a job', k: '95% had a job. ₹27 lakh. Apply by 31 January', w: 'New Delhi or Gurugram. Two years, from mid-2027 to spring 2029.', u: 'https://admissions.fsm.ac.in/',
-    jobs: '<b>441 of 464 were placed</b> in the 2025 class, from the government ranking data. Median pay for the 2026 class was ₹16.2 lakh, so the cost is about 20 months of pay.',
-    cost: '₹23.24 lakh. A hostel nearby adds about ₹3.4 lakh for two years, a figure from an admissions site.', off: 'Full tuition for 24 students a year with family income under ₹12 lakh, once they have good first grades. The award for top entrance scores is for the CAT only.',
-    by: '<b>31 January 2027.</b> Results in the third week of March.', need: 'A degree with 50%, and a GMAT taken between January 2025 and 31 January 2027. ₹1,770 to apply.',
-    good: 'The GMAT counts for 35% of the decision, the largest part.', watch: 'Two years without pay. 67% of the class has never worked, so ask which jobs suit someone with experience.' },
-  { n: 'Goa Institute of Management, PGDM', s: 'GIM Goa', lo: 24.5, hi: 24.5, t: '92% had a job', k: '92% had a job. ₹24.5 lakh. Apply by 4 January', w: 'Sanquelim, Goa. Two years, from mid-2027 to spring 2029.', u: 'https://admissions.gim.ac.in/',
-    jobs: '<b>516 of 563 were placed</b> in the 2025 class, from the government ranking data. Another 47 went on to study. Median pay for the 2026 class was ₹15 lakh, so the cost is about 20 months of pay.',
-    cost: '₹22 lakh. An admissions site puts the hostel at ₹2.5 lakh.', off: 'Full tuition, about ₹14 lakh, for a few students with family income under ₹8 lakh. The ₹5 lakh merit award went through a round that closed on 3 December.',
-    by: '<b>4 January 2027, before your exam.</b> The GMAT must be taken by 15 January at a test centre, and the score sent by 31 January.', need: 'A degree with 50%. About ₹3,245 to apply, with tax.',
-    good: 'You can apply before you have a score.', watch: 'Two years without pay, and only 2% of the class has more than 4 years of work. GMAT code 6VN-62-51.' },
-  { n: 'Masters\' Union, PGP TBM', s: 'Masters\' Union', lo: 41.9, hi: 43.8, t: '87% had a job', k: '87% had a job. ₹42 to 44 lakh. Apply by 17 January', w: 'Gurugram. 16 months, from June 2027 to autumn 2028.', u: 'https://mastersunion.org/pgd-tbm-admissions-and-fees',
-    jobs: '<b>197 of 226 had accepted an offer</b> in the audited report, and 29 were still in talks. Median pay was ₹24 to 26 lakh. With a room, the cost is about 19 to 22 months of pay, the slowest payback here.',
-    cost: '₹38.57 lakh, and a room adds ₹3.35 to 5.25 lakh.', off: 'Everyone who applies is considered for an award.',
-    by: '<b>17 January 2027</b> for Round 3.', need: '1 year of work, and the GMAT is accepted.',
-    good: 'It publishes a full audited job report every year.', watch: 'Most students have 2 to 5 years of work. It became a state university in 2026, so ask who recognises the diploma.' }],
+  { n: 'IIM Indore, EPGP', s: 'IIM Indore', lo: 26.8, hi: 26.8, t: 'share not published', k: 'Job share not published. ₹27 lakh. Apply by 11 January', w: 'One year, from 15 April 2027 to spring 2028. One of the five terms is for study abroad. The last class went to Milan.', u: 'https://iimidr.ac.in/programmes/academic-programmes/executive-post-graduate-programme-in-management-epgp/admissions/',
+    jobs: '65 students took part in campus hiring in 2026, and <b>56 roles were offered there.</b> One more student was placed elsewhere and one went back to their old employer. Average pay was ₹27 lakh, so the cost is about 12 months of pay.',
+    cost: '₹26.77 lakh with a room and food. Travel and living costs for the term abroad are extra.', off: 'No scholarship listed. The lower fee is the saving.',
+    by: '<b>11 January 2027,</b> and the GMAT must be taken by that day. Interviews on 23 and 24 January, results on 8 February.', need: '5 years of work by 11 January 2027, 50% in your degree, and a score when you apply. ₹5,900 to apply.',
+    good: 'The class averages 7.5 years of work. The course is 62nd in the world in the Financial Times 2026 table.', watch: 'You cannot apply first and send the score later. An official score usually takes 3 to 5 days, so ask before you move your exam. GMAT code 2ZX-H9-35.' }],
 out: [
   { n: 'emlyon International MBA', s: 'emlyon', lo: 36.2, hi: 51.7, t: '93% had a job', k: '93% had a job. ₹36 to 52 lakh', w: 'Lyon, France. 11 months, from September 2027 to August 2028.', u: 'https://em-lyon.com/en/executive/international-mba',
     jobs: '<b>93% within three months,</b> and 97% of the class is from abroad. Third in the world for value for money and second for working outside your own country.', visa: 'France, up to 24 months. The state master\'s grade runs to <b>31 August 2027</b>, just before your class starts. Ask for the renewal in writing before you pay.',
@@ -138,4 +103,4 @@ const COL_DROP = [
   ['Vlerick', 'https://www.vlerick.com/en/programmes/mba-programmes/full-time-mba-programme/', '85% after six months. It gives no three-month figure, and the Financial Times does not rank it.'],
   ['WHU and UCD Smurfit', 'https://iima.ac.in/sites/default/files/2026-02/FT%20Global%20MBA%20Ranking%202026.pdf', '67% and 46% had a job within three months.']];
 const COL_FT = 'https://iima.ac.in/sites/default/files/2026-02/FT%20Global%20MBA%20Ranking%202026.pdf';
-const COL_SHUT = 'IIM Ahmedabad PGPX, IIM Bangalore EPGP and IIM Calcutta MBAEx have closed for 2027. So have IIM Mumbai PGPEx, IIM Kozhikode PGP-BL and SPJIMR PGPM. XLRI needs a GMAT taken by 31 December. IIM Indore closes on 11 January and needs a GMAT taken by then. A GMAT score lasts five years, so you can try most of them next year without a new exam. To keep working while you study, <a href="https://www.iimtrichy.ac.in/en/pgpbm-admission-criteria" target="_blank" rel="noopener">IIM Trichy PGPBM</a> costs ₹14.5 lakh, meets at weekends in Chennai and closes on 31 January.';
+const COL_SHUT = 'IIM Ahmedabad PGPX, IIM Bangalore EPGP and IIM Calcutta MBAEx have closed for 2027. So have IIM Mumbai PGPEx, IIM Kozhikode PGP-BL and SPJIMR PGPM. XLRI needs a GMAT taken by 31 December. IIT Delhi takes the CAT, not the GMAT. A GMAT score lasts five years, so you can try most of them next year without a new exam.';
