@@ -1,5 +1,6 @@
 // Every page is a function that returns HTML. app.js decides which one to show.
 const exam = () => S.prefs.exam || '2027-01-13';
+const slot = () => { const [h, m] = (S.prefs.slot || '13:30').split(':').map(Number); return h * 60 + m; };
 const plan = () => {
   // Spare days before the light day. One day short: drop the timed-sections day, the only one that repeats earlier work.
   const spare = daysTo(START, exam()) - DAYS.length - 1;
@@ -21,7 +22,7 @@ const taskRow = k => `<div class="task${isDone(k) ? ' off' : ''}"><input type="c
 // The day's timed blocks. Tasks without minutes are added to the last block.
 const dayBlocks = d => {
   if (d.exam || d.after) return [[d.exam ? 'On the day' : 'Before 17 January', '', d.k]];
-  const b = blocksOf(d, d.i === 0).map(([l, s, e, k]) => [l, hhmm(s) + ' to ' + hhmm(e), [...k]]);
+  const b = blocksOf(d, d.i === 0, slot()).map(([l, s, e, k]) => [l, hhmm(s) + ' to ' + hhmm(e), [...k]]);
   b.at(-1)[2].push(...d.k.filter(k => !k[1]));
   return b;
 };
@@ -63,7 +64,7 @@ plan(open) {
   const pl = plan(), n = nowIdx(pl), o = open ?? n, all = pl.flatMap(x => x.k), rest = pl.length - 3, wk = [['Week 1: learn every big topic', pl.slice(0, 7)], ['Week 2: timed sections, mocks and repairs', pl.slice(7, rest)], ['Finish: rest, exam, application', pl.slice(rest)]];
   return head('The plan', `${nice(START)} to ${nice(exam())}. Four mocks decide what you repair next. ${all.filter(isDone).length} of ${all.length} tasks done.`, examSelect()) +
   sec(wk.map(([t, ds]) => `<h2 style="margin-bottom:14px">${t}</h2>${ds.map(d => `<details class="day${d.i === n ? ' now' : ''}" id="day-${d.i}"${d.i === o ? ' open' : ''}><summary><time>${nice(d.date)}</time><span>${d.t}</span><em>${d.k.filter(isDone).length} of ${d.k.length} done</em>${ic('down')}</summary><div><p class="mute">${d.goal}</p>${dayBlocks(d).map(([l, t, k]) => `<h3>${l}<span>${t}</span></h3>${k.map(taskRow).join('')}`).join('')}</div></details>`).join('')}`)) +
-  sec(`<div class="two"><div><h2>How a day works</h2><ul><li><b>10:00 am, must do.</b> About three hours. On a bad day, do only this block.</li><li><b>3:30 pm, extra.</b> Two to four hours: more questions, redos and ISB work.</li><li>Work in 25 or 50 minute sprints with a 10-minute break between tasks.</li><li>Fell behind? Never double up. Finish today, then take one old must-do.</li></ul></div><div><h2>How to review a miss</h2><ol><li>Redo it before reading any solution.</li><li>Name the one reason you missed it.</li><li>Write the clue you should have seen, in one line.</li><li>Redo it tomorrow, then three days later.</li></ol></div></div>`);
+  sec(`<div class="two"><div><h2>How a day works</h2><ul><li><b>10:00 am, must do.</b> About three hours. On a bad day, do only this block.</li><li><b>3:30 pm, extra.</b> Two to four hours: more questions, redos and ISB work.</li><li><b>Mocks 2 to 4</b> start at your exam hour. The review is 3 hours later. Change the hour on the <a href="#exam-day">Exam day</a> page.</li><li>Work in 25 or 50 minute sprints with a 10-minute break between tasks.</li><li>Fell behind? Never double up. Finish today, then take one old must-do.</li></ul></div><div><h2>How to review a miss</h2><ol><li>Redo it before reading any solution.</li><li>Name the one reason you missed it.</li><li>Write the clue you should have seen, in one line.</li><li>Redo it tomorrow, then three days later.</li></ol></div></div>`);
 },
 learn() {
   const grp = (s, n) => { const l = NOTES.filter(t => t.s === s && t.tier === n); return l.length ? secTitle(s) + topicList(l) : ''; };
@@ -129,8 +130,8 @@ mocks() {
   sec(`<div class="two"><div><h2>What to aim for</h2><table><thead><tr><th>Total</th><th>For example</th><th>Scored at or below</th></tr></thead><tbody>${TARGETS.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><div><h2>After mock 4, decide</h2><ul><li><b>655 or more:</b> the score helps you. Apply.</li><li><b>615 to 645:</b> inside ISB's admitted range, below its average. Apply if your work record and essays are strong.</li><li><b>Below 615:</b> you can still apply, since ISB sets no minimum. The other route is a retake and Round 1 of the next cycle.</li></ul><p class="small mute">These bands are a judgement, not an ISB rule. ISB allows one application a year.</p></div></div>`);
 },
 examday() {
-  const [h, m] = (S.prefs.slot || '10:00').split(':').map(Number), at = h * 60 + m, tr = Math.max(0, Math.min(240, +(S.prefs.travel ?? 45)));
-  const rows = DAYLINE.map(([o, t, p]) => [o === 'go' ? -40 - tr : o, t, p]).sort((a, b) => a[0] - b[0]);
+  const at = slot(), h = Math.floor(at / 60), m = at % 60, tr = Math.max(0, Math.min(240, +(S.prefs.travel ?? 45)));
+  const rows = DAYLINE.map(([o, t, p]) => [o === 'go' ? -40 - tr : t === 'Wake up' ? Math.min(o, 480 - at) : o, t, p]).sort((a, b) => a[0] - b[0]);
   return head('Exam day', 'You get one attempt before the ISB form closes. A retake needs a wait of 16 days, which lands after 17 January.', `<label for="p-slot">Appointment</label><input id="p-slot" type="time" data-pref="slot" value="${pad2(h)}:${pad2(m)}"><label for="p-travel">Travel, minutes</label><input id="p-travel" type="number" min="0" max="240" step="5" style="width:92px" data-pref="travel" value="${tr}">`) +
   sec(`<div class="two read"><div><h2>Your day, hour by hour</h2><ol class="line" style="margin-top:20px">${rows.map(([o, t, p]) => `<li class="${/Section/.test(t) ? 'test' : ''}"><b>${hhmm(at + o)}</b><div><b>${t}</b><p>${p}</p></div></li>`).join('')}</ol><p class="small mute">Check-in can shift the start by a few minutes. The plan is what matters, not the exact clock.</p></div>
   <div class="stack"><div><h2>Pacing card</h2><p class="mute">Questions finished when the clock shows this many minutes left.</p><table><thead><tr><th>Minutes left</th><th>Quant</th><th>Verbal</th><th>DI</th></tr></thead><tbody>${PACE.map(r => `<tr>${r.map((c, i) => `<td>${i ? `<b>${c}</b>` : c}</td>`).join('')}</tr>`).join('')}</tbody></table><p style="margin-top:12px">Behind by two? Guess the next hard one.</p></div><div><h2>Bring</h2><ul>${BRING.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h2>Rules that protect your score</h2><ul>${RULES.map(x => `<li>${x}</li>`).join('')}</ul></div></div></div>`);

@@ -150,12 +150,12 @@ const AFTER = { t: 'Submit to ISB', goal: 'Submit a day early. The form closes o
   ['a4', 10, 'When the official score arrives, send it to ISB from mba.com. Code N2D-J5-01. Your first five reports are free for 48 hours, so send them to your <a href="#colleges">backup colleges</a> too.', 'isb', [], 1],
 ]};
 
-// Clock times for a day, the same ones used in the calendar. Returns [[label, start, end, tasks]] in minutes after midnight.
+// Clock times for a day, the same ones used in the calendar. Mocks 2 to 4 start at the exam hour, and the review 3 hours later. Returns [[label, start, end, tasks]] in minutes after midnight.
 const spanOf = k => k.reduce((a, x) => a + x[1], 0) + 10 * Math.max(0, k.filter(x => x[1]).length - 1);
-const blocksOf = (d, first) => {
+const blocksOf = (d, first, slot) => {
   const mock = d.k.filter(x => x[3] === 'mock'), must = d.k.filter(x => x[5] && x[3] !== 'mock' && x[1]), more = d.k.filter(x => !x[5] && x[1]);
   const at = (label, k, s) => [label, s, s + spanOf(k), k];
   if (first) return [at('Set up', [...must, more[0]], 600), at('Mock', mock, 930), at('Extra', more.slice(1), 1110)];
-  if (mock.length) return [at('Mock', mock, 600), at('Must do', must, 930)];
+  if (mock.length) return [at('Mock', mock, slot), at('Must do', must, slot + 180)];
   return [at('Must do', must, 600), ...(more.length ? [at('Extra', more, 930)] : [])];
 };

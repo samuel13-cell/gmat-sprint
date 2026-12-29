@@ -27,7 +27,7 @@ V: { id: 'verbal', t: 'Verbal', q: 23, per: '1 min 57 s',
 const TARGETS = [[675, 'Q 85, V 83, DI 82', '94%'], [655, 'Q 84, V 82, DI 81', '90%'], [615, 'Q 82, V 80, DI 79', '75%']];
 const PACE = [['34', 5, 6, 5], ['22 to 23', 10, 12, 10], ['11', 16, 17, 15], ['2', 21, 23, 20]];
 
-// Minutes from the appointment time. 'travel' is added from the reader's own setting.
+// Minutes from the appointment time. Waking up is never later than 8 am. 'travel' is added from the reader's own setting.
 const DAYLINE = [
   [-180, 'Wake up', 'Same time as on the last three mornings.'],
   [-150, 'Warm up', 'Three easy questions you already know how to do. Then close the books.'],
